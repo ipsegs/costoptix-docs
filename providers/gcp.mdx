@@ -200,6 +200,16 @@ CostOptix reads all services from your BigQuery billing export, including:
 
 ---
 
+## Discounts and credits
+
+Costs in CostOptix are what you pay after discounts. Each billing row's credits are subtracted from its cost, so sustained use discounts, committed use discounts, negotiated pricing and free tier land on the resource, team and cluster that earned them.
+
+Promotional credits, such as a free trial or programme credits, are not subtracted. Your costs show the real price of your usage, and the **Daily** page shows how much of it promotional credits covered.
+
+If you track Gemini CLI or another AI tool paid through a Google API key, open its plan under **Settings → LLM Plans** and set it as billed through your GCP account. CostOptix then shows that spend inside the GCP bill once, not twice.
+
+---
+
 ## Tag Explorer (Labels)
 
 GCP uses **labels** instead of tags. Labels are included in the Detailed usage cost export at no extra configuration. CostOptix reads label keys and values directly from BigQuery. No additional setup is required beyond the Detailed export being enabled.
