@@ -207,6 +207,8 @@ At month close every attributed line is scaled by:
 factor = invoiced node cost / estimated cluster total
 ```
 
+Invoiced node cost is VM compute only: vCPU, memory, GPUs and local SSD. Disks, snapshots, IP addresses and network charges stay on your cloud bill, outside the cluster. On AWS and Azure these are already separate services. On Google Cloud they share the Compute Engine service, so CostOptix keeps only the charges Google's billing catalog lists as VM compute.
+
 The billed lines sum to your amortised invoice exactly, to the cent. The month-close job refuses to seal a bill that does not balance.
 
 Without a link, bills use estimated rates and say so. Self-hosted clusters have no cloud invoice, so they always use the hardware cost you set. Removing a link affects future bills only.
