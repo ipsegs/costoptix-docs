@@ -36,11 +36,13 @@ Each change gets a row with the resource, its size before and after, and the cha
 
 | Cloud | Resources |
 |---|---|
-| **AWS** | EC2 instances, Auto Scaling groups (from their launch template), EKS node groups |
-| **Azure** | Linux and Windows virtual machines, scale sets, AKS node pools |
+| **AWS** | EC2 instances, Auto Scaling groups (from their launch template), EKS node groups, EBS volumes, Elastic IPs, load balancers, NAT gateways, VPC endpoints, RDS (MySQL, PostgreSQL and MariaDB), Aurora instances, ElastiCache, DynamoDB provisioned capacity |
+| **Azure** | Linux and Windows virtual machines, scale sets, AKS node pools, managed disks, App Service plans, SQL Database, Redis, public IPs, NAT gateways, Application Gateway v2, API Management, Container Registry, Event Hubs, Service Bus Premium, private endpoints, private DNS zones, container groups, Container Apps with a minimum replica count |
 | **Google Cloud** | Compute Engine instances, managed instance groups (from their instance template), GKE node pools and the default pool |
 
-Other resources in the plan, such as storage, databases and load balancers, are listed as not priced. They are never guessed. Spot capacity, custom machine types and shared-core machines are not priced either, because their prices don't follow the standard per-vCPU rates.
+Some services bill only for what you use, so a plan can't show a monthly total for a new one. The review shows their rates instead: S3, Lambda, SQS, SNS, on-demand DynamoDB, Azure Storage accounts, Key Vault, and Container Apps that scale to zero.
+
+Types with no charge of their own, such as virtual networks and role assignments, are listed as no charge. Anything else, including some sizes and tiers of the types above, is listed as not priced. It is never guessed. Spot machines, custom machine types and shared-core machines are not priced either, because their prices don't follow the standard per-vCPU rates.
 
 <Note>
   The billed "before" covers everything billed to that resource ID. For some VMs that includes licences or bandwidth, so it can be higher than compute alone.

@@ -8,42 +8,42 @@ Most vendor comparison pages exist to make the vendor win. This one exists so yo
 Everything below is checkable in the product. Where we are weaker than an alternative, we say which alternative and why.
 
 <Info>
-  Competitor details verified **17 July 2026**. We describe how other vendors price, not what they charge, because published numbers go stale and a stale number on a page like this defeats its purpose. Check their pricing pages directly.
+  Kubecost, Infracost, Finout savings tracking and DoiT savings tracking checked against their own docs on **24 December 2026**. Other competitor details verified **17 July 2026**. We describe how other vendors price, not what they charge, because published numbers go stale and a stale number on a page like this defeats its purpose. Check their pricing pages directly.
 </Info>
 
 ---
 
 ## The short version
 
-Every Kubernetes cost tool tells you roughly what each team spent.
+CostOptix puts cloud accounts, Kubernetes clusters, Linux machines and AI coding tools in one total, with every dollar counted once and split by team.
 
-CostOptix tells you what Finance actually paid, after discounts, reservations, spot and negotiated pricing.
+For Kubernetes, each team's cost is scaled to what Finance actually paid, after discounts, reservations, spot and negotiated pricing. The lines add up to the invoice, to the cent, and the bill is locked when the month closes.
 
-Those numbers reconcile to the invoice, to the cent. We call it invoice-reconciled chargeback.
+Other tools do parts of this, and we name them below. What we offer is the combination, at a flat price.
 
-That is the difference.
-
-**CostOptix is a multi-cloud cost platform (Azure, AWS, GCP) that also covers Kubernetes clusters, Linux machines and AI coding tools, with invoice-reconciled Kubernetes chargeback as its flagship capability, at a flat price.** We have not found another self-serve product that combines invoice-reconciled Kubernetes chargeback, multi-cloud visibility and flat pricing. We are not the broadest platform on this page, and several vendors below have more breadth. We name them.
+**CostOptix is a multi-cloud cost platform (Azure, AWS, GCP) that also covers Kubernetes clusters, Linux machines and AI coding tools, with invoice-reconciled Kubernetes chargeback as its flagship capability, at a flat price.** We are not the broadest platform on this page, and several vendors below have more breadth. We name them.
 
 ### Where we fit, in fifteen seconds
 
 | Capability | CostOptix | Elsewhere |
 |---|---|---|
 | Multi-cloud cost visibility | Yes | Yes. This is table stakes. |
-| Kubernetes chargeback | Yes | Kubecost and OpenCost, as estimates |
-| Invoice-reconciled chargeback | Yes | Rare. Enterprise platforms, on annual contracts. |
-| Immutable sealed billing history | Yes | Rare |
+| Kubernetes cost by team | Yes | Kubecost, OpenCost |
+| Kubernetes cost reconciled to the cloud bill | Yes, to the cent | Kubecost, with its cloud billing integration |
+| Kubernetes bill locked at month close | Yes | Not mentioned in the Kubecost docs we checked |
+| Savings checked after the change | Yes, 14 billed days before and after | Finout and DoiT say they track realised savings |
+| Terraform changes priced on the pull request | Yes, from billed cost for resources already running | Infracost, from public prices or your custom price book |
 | Flat self-serve pricing | Yes | Usually a share of spend or savings |
 | Team chargeback for cloud accounts | Yes | Finout, Vantage |
 | Commitment recommendations | Yes | Native consoles, one cloud at a time |
 | AI coding tool spend | Yes | Each vendor's own console |
 | Unit economics, with revenue from Stripe | Yes | CloudZero |
 | Automated commitment purchasing | No | Vantage, nOps, Zesty |
-| SaaS and AI vendor bills | No | Vantage, Finout |
+| SaaS and AI vendor bills | Entered by hand or CSV, not imported | Vantage, Finout |
 
 Buy it if you want your cloud accounts in one place with anomaly detection, budgets and forecasting, and will not sign a percentage-of-spend contract. If you also run Kubernetes, the chargeback engine bills clusters back to teams with numbers that survive an argument.
 
-Do not buy it if you need cost per feature or per individual customer, automated commitment purchasing, SaaS and AI vendor invoices next to cloud, or VM rightsizing across AWS, Azure and GCP. We do not do those things. Others do them well.
+Do not buy it if you need automated commitment purchasing, SaaS and AI vendor invoices imported automatically, or VM rightsizing without an agent. We do not do those things. Cost per customer is possible but takes setup, so if that is your main need, look at a tool built around it. See [What we do not do](#what-we-do-not-do).
 
 ---
 
@@ -51,7 +51,7 @@ Do not buy it if you need cost per feature or per individual customer, automated
 
 ### Invoice-reconciled chargeback
 
-Most Kubernetes cost tools produce an estimate: metrics multiplied by list price. Finance cannot use an estimate. It does not match the bill, someone explains the gap every month, and eventually nobody trusts the number.
+Metrics multiplied by list price give an estimate, and an estimate does not match the bill. Someone explains the gap every month, and eventually nobody trusts the number. CostOptix uses an estimate during the month and replaces it with the invoice at month close.
 
 At month close, every attributed line is scaled by:
 
@@ -71,7 +71,9 @@ Reservations, savings plans, spot and negotiated discounts are absorbed into tha
 
 ### Sealed history
 
-Completed days are sealed into a daily cost ledger, and the reconciled monthly bill is immutable by contract: the seal refuses to overwrite an existing month, so corrections happen as a new artifact, never as a rewrite. A chargeback figure you sent a team in March still reads the same in September. Tools that recompute from current data quietly change last quarter's numbers. If you have ever argued with a team lead about their bill, this matters more than any feature on this page.
+Completed days are sealed into a daily cost ledger, and the reconciled monthly bill is immutable by contract: the seal refuses to overwrite an existing month, so corrections happen as a new artifact, never as a rewrite. A Kubernetes figure you sent a team in March still reads the same in September. Tools that recompute from current data quietly change last quarter's numbers. If you have ever argued with a team lead about their bill, this matters more than any feature on this page.
+
+The full team bill, which adds shared costs and every other source, is sealed too. It is rebuilt in two cases only: a source was missing when the month closed and has since arrived, or a provider bill for that month is imported, changed or deleted. Changing who owns something never rewrites a closed month.
 
 ### Chargeback beyond Kubernetes
 
@@ -116,13 +118,13 @@ Every vendor bolted an LLM onto a dashboard last year. Most are architecturally 
 
 | Gap | Detail | Who to use instead |
 |---|---|---|
-| **Cloud VM rightsizing** | Cloud-side savings today are Azure orphaned resources and AWS and Azure commitment recommendations. Rightsizing covers Kubernetes pods and nodes and Linux hosts, not your cloud VM fleet directly. | Vantage, nOps, Zesty |
-| **Per-feature and per-customer allocation** | [Unit costs](/features/unit-economics) are spend divided by a business metric, for the organisation or a team. Spend is not allocated to individual features, tenants or customers. | CloudZero |
+| **VM rightsizing without an agent** | We size Linux machines, cloud VMs included, when the host agent is installed and the machine is billed hourly, using up to 30 days of peak use. We do not read usage metrics from AWS, Azure or Google Cloud, and the agent does not run on Windows. | AWS Compute Optimizer, Azure Advisor, Google Cloud recommendations, Vantage, nOps, Zesty |
+| **Automatic per-customer and per-feature cost** | It takes setup. A customer or feature with its own tag, namespace, workload or account can be tracked with [unit costs](/features/unit-economics). For shared systems, set each customer up as a team and split the [shared cost](/features/ownership#shared-costs) by a usage metric you send. We do not detect customers for you, and team limits per plan apply. | CloudZero |
 | **Automated commitment purchasing** | We recommend reservations and savings plans for AWS and Azure. We never buy them. | Vantage, nOps, Zesty |
 | **Cross-provider tag exploration** | Tag Explorer is one account and one tag key per query. Ownership rolls a team's tag values up across clouds, but there is no free-form view of any tag summed across every provider. | Finout, Vantage |
 | **Virtual tagging** | Cloud spend is owned by tag, service, resource group or account. Anything that matches none of those stays Unclaimed. We do not synthesise allocation rules. | Finout virtual tagging |
 | **Hourly granularity** | Kubernetes and hosts accrue live but seal daily. Cloud cost is daily. No hour-level spike forensics. | Most |
-| **SaaS and AI vendor bills** | AI coding tools are tracked from their own telemetry. Invoices from SaaS and AI vendors (Datadog, Snowflake, MongoDB, OpenAI, Anthropic) are not ingested. | Vantage, Finout |
+| **SaaS and AI vendor bills** | AI coding tools are tracked from their own telemetry. Invoices from SaaS and AI vendors (Datadog, Snowflake, MongoDB, OpenAI, Anthropic) are not imported. You can add them as [services](/providers/services) with a rate, by hand or by CSV. | Vantage, Finout |
 | **FOCUS export** | Not available. If finance standardises on FOCUS, this is a real gap. | Cloudability, Vantage |
 | **Named FinOps advisor** | Not sold at any tier. | The percentage vendors |
 
@@ -130,7 +132,7 @@ Every vendor bolted an LLM onto a dashboard last year. Most are architecturally 
 
 Every recommendation carries a projected monthly saving, and a projection is not a saving. When you mark a Kubernetes node, orphaned resource or commitment finding done, CostOptix compares 14 billed days before the change with 14 days after, from the same sealed data the bills are built on, and marks it verified, unconfirmed or "cost rose". Kubernetes pod rightsizing is marked "capacity freed" instead: smaller requests free room on a node, but the bill only drops once a node is removed. AI plan findings are checked two weeks later against your plan settings. Until a finding is verified, the summary says the saving is projected.
 
-If a vendor shows you a verified savings figure, ask what measures it and over what window. This is our answer, and [this post](https://costoptix.com/blog/estimated-savings-are-not-savings) compares how other tools document theirs.
+If a vendor shows you a verified savings figure, ask what measures it and over what window. Finout and DoiT say they track realised savings too. This is our method, and [this post](https://costoptix.com/blog/estimated-savings-are-not-savings) compares how other tools document theirs.
 
 ---
 
@@ -152,7 +154,9 @@ If a vendor shows you a verified savings figure, ask what measures it and over w
 
 **Where Kubecost and OpenCost win:** longer raw container-level retention, and per-pod idle attribution rather than a cluster-level idle pool redistributed proportionally. If you need idle attributed to the specific pod that triggered a node scale-up, that is a different model from ours.
 
-**Where we win:** they cannot reconcile to your Azure invoice, because they cannot see it. Cluster cost and cloud bill land in one place, against one invoice, on one immutable basis.
+**What Kubecost also does:** reconciles Kubernetes spend with your actual cloud bill, once its [cloud billing integration](https://www.ibm.com/docs/en/SSW0JQG_2.x/install-and-configure/install/cloud-integration/README.html) is set up. On AWS its docs say this accounts for enterprise discounts, Reserved Instances, Savings Plans and spot.
+
+**Where we differ:** team lines add up to the invoice to the cent, the Kubernetes bill is locked when the month closes, and Linux machines and AI coding tools sit in the same total. If you only need Kubernetes costs, Kubecost may be all you need.
 
 ---
 
@@ -160,7 +164,7 @@ If a vendor shows you a verified savings figure, ask what measures it and over w
 
 If you use one cloud, have no plans to add another, and are happy checking the console manually, the native tool is free and we are probably not worth paying for.
 
-We start earning it when you have accounts across providers and want one number, want anomaly alerts pushed to Slack rather than checked manually, want more than 30 to 90 days of queryable history, or want cluster, machine and AI tool cost sitting next to cloud cost.
+We start earning it when you have accounts across providers and want one number, want anomaly alerts pushed to Slack rather than checked manually, or want cluster, machine and AI tool cost sitting next to cloud cost.
 
 We do not replace native tools for provider-specific operations: tag policy enforcement, budget actions, native RI purchase flows.
 
@@ -168,11 +172,11 @@ We do not replace native tools for provider-specific operations: tag policy enfo
 
 ## Versus enterprise FinOps platforms
 
-CloudZero, Cloudability and Finout are more capable than we are. That is the honest statement. They allocate spend more completely, down to individual customers and features, and come with implementation support.
+CloudZero, Cloudability and Finout are broader than we are. They allocate spend more completely, down to individual customers and features, and come with implementation support.
 
 They also assume an annual contract, a quoting cycle, a longer onboarding, and a bill that grows with your cloud bill. If you have a FinOps team and seven figures of annual cloud spend, that trade is often correct, and you should talk to them.
 
-We are for the band beneath: real multi-cloud spend, often with Kubernetes in the middle of it, no FinOps headcount, and a need to know what changed and why this week without a procurement cycle. A feature-count comparison against those platforms is one we lose on purpose. The comparison we win is the one that matters to that buyer: invoice-reconciled chargeback, at a price that does not grow with the bill it is supposed to shrink.
+We are for the band beneath: real multi-cloud spend, often with Kubernetes in the middle of it, no FinOps headcount, and a need to know what changed and why this week without a procurement cycle. A feature-count comparison against those platforms is one we lose on purpose. What we offer that buyer is one total across cloud, clusters, machines and AI coding tools, Kubernetes bills that match the invoice, and a price that does not grow with the bill it is supposed to shrink.
 
 ---
 

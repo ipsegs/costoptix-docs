@@ -16,7 +16,7 @@ Every finding comes from a fixed set of rules applied to your billing and usage 
 | Tab | What it finds | Scope |
 |---|---|---|
 | **Savings** | Every saving for the selected account, from all engines | Selected account |
-| **Orphaned** | Resources attached to nothing that still bill | Every Azure account |
+| **Orphaned** | Resources attached to nothing that still bill | Every Azure, AWS and Google Cloud account |
 | **Commitments** | Services billing steadily on demand with no commitment applied | Selected AWS or Azure account |
 | **Kubernetes** | Pod rightsizing, node sizing and idle capacity | Selected cluster |
 | **Hosts** | Machines larger than their workload, and idle services on a machine | Selected host |
@@ -27,14 +27,15 @@ Filter by engine, status, provider or text, and export what you see as CSV.
 
 ### Orphaned resources
 
-Azure only. CostOptix uses Azure Resource Graph to find resources that are attached to nothing but still cost money, including:
+CostOptix finds resources that are attached to nothing but still cost money:
 
-- Unattached disks and stale snapshots
-- Unassociated public IPs
-- Empty load balancers, application gateways and Traffic Manager profiles
-- Idle App Service plans, virtual network gateways and empty SQL elastic pools
-- Unused NAT gateways, DDoS plans and Front Door WAF policies
-- Disconnected private endpoints and unlinked private DNS zones
+| Cloud | What it finds |
+|---|---|
+| **Azure** | Unattached disks, stale snapshots, unassociated public IPs, empty load balancers, application gateways and Traffic Manager profiles, idle App Service plans and virtual network gateways, empty SQL elastic pools, unused NAT gateways, DDoS plans and Front Door WAF policies, disconnected private endpoints, unlinked private DNS zones |
+| **AWS** | Unattached EBS volumes, idle Elastic IPs, stale EBS snapshots, NAT gateways with no routes, load balancers with no targets |
+| **Google Cloud** | Stopped VMs whose disks still bill, unattached persistent disks, unused static IPs, stale snapshots, snapshots of deleted disks |
+
+AWS and Google Cloud need extra read permissions. Without them the scan is skipped for that account and nothing is listed. See [AWS](/providers/aws#required-iam-policy) and [Google Cloud](/providers/gcp#required-permissions).
 
 Savings here are observed, not modelled. Open **Group by type and clean up in bulk** to work through them by resource type.
 

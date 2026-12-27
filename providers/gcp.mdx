@@ -33,6 +33,9 @@ GCP does not expose a direct cost query API. CostOptix queries billing data from
 | `roles/billing.viewer` | Billing Account | Read billing account metadata |
 | `roles/bigquery.user` | BigQuery project | Run queries against the billing export dataset |
 | `roles/bigquery.dataViewer` | Billing export dataset | Read rows from the billing export table |
+| `roles/compute.viewer` | The project you connect | Find [orphaned resources](/features/recommendations#orphaned-resources). Costs work without it, but the scan is skipped |
+
+The orphaned resource scan also needs the Compute Engine API turned on in that project.
 
 ---
 
@@ -136,6 +139,14 @@ BILLING_ACCOUNT="<BILLING_ACCOUNT_ID>"
 gcloud billing accounts add-iam-policy-binding "$BILLING_ACCOUNT" \
   --member="serviceAccount:$SA_EMAIL" \
   --role="roles/billing.viewer"
+```
+
+To find orphaned resources, also grant Compute Viewer on the project you connect:
+
+```bash
+gcloud projects add-iam-policy-binding <PROJECT_ID> \
+  --member="serviceAccount:$SA_EMAIL" \
+  --role="roles/compute.viewer"
 ```
 
 ---

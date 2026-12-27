@@ -115,7 +115,7 @@ The Azure Tag Explorer uses the **Usage Details API** to fetch per-resource tag 
 
 ## What else these roles power
 
-The same two roles are enough for the Azure-only parts of [Recommendations](/features/recommendations):
+The same two roles are enough for the Azure parts of [Recommendations](/features/recommendations):
 
 - **Orphaned resources.** CostOptix uses Azure Resource Graph (covered by **Reader**) to find resources attached to nothing that still bill, such as unattached disks, unassociated public IPs, empty load balancers and stale snapshots.
 - **Commitments.** Savings plan and reservation recommendations use Azure's own purchase recommendations where available.

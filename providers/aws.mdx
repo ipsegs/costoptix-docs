@@ -34,6 +34,7 @@ Save the following policy as `cost-optix-policy.json`. This is the minimum set o
         "ce:GetReservationUtilization",
         "ce:GetSavingsPlansUtilization",
         "ce:GetSavingsPlansCoverage",
+        "ce:GetSavingsPlansPurchaseRecommendation",
         "ce:GetRightsizingRecommendation",
         "ce:GetTags"
       ],
@@ -57,10 +58,30 @@ Save the following policy as `cost-optix-policy.json`. This is the minimum set o
         "sts:GetCallerIdentity"
       ],
       "Resource": "*"
+    },
+    {
+      "Sid": "OrphanedResourceScan",
+      "Effect": "Allow",
+      "Action": [
+        "ec2:DescribeRegions",
+        "ec2:DescribeVolumes",
+        "ec2:DescribeAddresses",
+        "ec2:DescribeSnapshots",
+        "ec2:DescribeImages",
+        "ec2:DescribeNatGateways",
+        "ec2:DescribeRouteTables",
+        "elasticloadbalancing:DescribeLoadBalancers",
+        "elasticloadbalancing:DescribeTargetGroups",
+        "elasticloadbalancing:DescribeTargetHealth",
+        "elasticloadbalancing:DescribeListeners"
+      ],
+      "Resource": "*"
     }
   ]
 }
 ```
+
+The `OrphanedResourceScan` part lets CostOptix find [orphaned resources](/features/recommendations#orphaned-resources). If you set up AWS with an older policy, add it. Costs work without it, but the scan is skipped.
 
 ---
 

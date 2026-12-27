@@ -103,7 +103,9 @@ Cloud accounts that also contain linked clusters or machines are scaled down so 
 
 ## Monthly bills
 
-Each month closes into a bill. Once sealed, it never changes: later changes to ownership affect future months only.
+Each month closes into a sealed bill. Later changes to ownership affect future months only.
+
+A sealed team bill is rebuilt in two cases only: a source was missing when the month closed and has since arrived, or a provider bill for that month is imported, changed or deleted. It keeps the ownership rules it was first sealed with. The Kubernetes bill behind it never changes once sealed.
 
 - **Kubernetes** lines are scaled to the real invoice when the cluster has a [billing link](/providers/kubernetes#invoice-reconciliation), so reservations, savings plans, spot and negotiated discounts are included. The bill shows how much those discounts saved, and the reconciliation factor for each cluster. Clusters without a working link use estimated rates and are labelled.
 - **Hosts** lines come from each machine's [cost basis](/providers/hosts#tell-costoptix-what-it-costs), with the share of hours the agents covered.
